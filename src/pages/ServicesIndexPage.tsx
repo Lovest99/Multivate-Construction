@@ -49,6 +49,59 @@ export function ServicesIndexPage() {
               <ServiceCard key={service.slug} service={service} />
             ))}
           </div>
+
+          {/* Side-by-side tabular comparison matrix */}
+          <div className="mt-12 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden">
+            <div className="border-b border-[var(--color-border)] px-6 py-4">
+              <h2 className="text-[var(--fs-h3)] font-bold text-[var(--color-ink)]">
+                2027 Masvingo Division Benchmarks at a Glance
+              </h2>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-left text-[var(--fs-small)]">
+                <thead>
+                  <tr className="border-b border-[var(--color-border)] bg-[var(--color-paper)] text-[var(--fs-micro)] font-semibold text-[var(--color-muted)]">
+                    <th className="px-6 py-3">Division</th>
+                    <th className="px-6 py-3">Typical Duration</th>
+                    <th className="px-6 py-3">2027 USD Band</th>
+                    <th className="px-6 py-3">Contract Standard</th>
+                    <th className="px-6 py-3 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--color-border)]">
+                  {SERVICES.map((s) => (
+                    <tr key={s.slug} className="hover:bg-[var(--color-paper)]/50 transition-colors">
+                      <td className="px-6 py-4 font-semibold text-[var(--color-ink)] whitespace-nowrap">
+                        <span className="font-mono-num text-[var(--color-muted)] mr-2">
+                          {s.indexLabel}.
+                        </span>
+                        {s.name}
+                      </td>
+                      <td className="px-6 py-4 font-mono-num text-[var(--color-ink)] whitespace-nowrap">
+                        {s.typicalDuration}
+                      </td>
+                      <td className="px-6 py-4 font-mono-num font-semibold text-[var(--color-brand)] whitespace-nowrap">
+                        {s.typicalBudgetBand}
+                      </td>
+                      <td className="px-6 py-4 text-[var(--color-muted)] whitespace-nowrap">
+                        {s.slug === "commercial" || s.slug === "civil-works"
+                          ? "PRAZ / CIFOZ / FIDIC Short"
+                          : "CIFOZ Fixed-Milestone BOQ"}
+                      </td>
+                      <td className="px-6 py-4 text-right whitespace-nowrap">
+                        <Link
+                          to={s.href}
+                          className="font-semibold text-[var(--color-ink)] hover:text-[var(--color-brand)] underline underline-offset-4"
+                        >
+                          View scope
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </Container>
       </section>
 

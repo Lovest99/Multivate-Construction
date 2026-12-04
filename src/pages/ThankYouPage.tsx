@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { Calendar, CheckCircle2, Download } from "lucide-react";
-import { SITE_CONFIG } from "../content/site";
 import { MAGNET_RESOURCES } from "../content/resources";
 import { EVENTS } from "../lib/analytics/events";
 import { track } from "../lib/analytics/track";
 import { Container } from "../components/layout/Container";
 import { Button } from "../components/ui/Button";
 import { WhatsAppCTA } from "../components/funnel/WhatsAppCTA";
+import { BookingDialog } from "../components/funnel/BookingDialog";
 import { PageMeta } from "../components/seo/JsonLd";
 
 interface StoredDownload {
@@ -23,6 +23,7 @@ export function ThankYouPage() {
   const leadId = searchParams.get("lead") || "";
 
   const [signedDownload, setSignedDownload] = useState<StoredDownload | null>(null);
+  const [bookingOpen, setBookingOpen] = useState(false);
 
   useEffect(() => {
     track(EVENTS.THANK_YOU_VIEW, {
@@ -130,24 +131,17 @@ export function ThankYouPage() {
             {/* Distinct per-magnet next step CTA */}
             <div className="space-y-3 border-t border-[var(--color-border)] pt-6">
               {(isEstimator || isPraz) && (
-                <Button asChild variant="primary" size="lg" fullWidth>
-                  <a
-                    href={SITE_CONFIG.calendarBookingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() =>
-                      track(EVENTS.CALENDAR_BOOK_CLICK, {
-                        source: `thank-you-${magnet}`,
-                        pagePath: location.pathname,
-                        leadId,
-                      })
-                    }
-                  >
-                    <Calendar className="h-4 w-4" aria-hidden="true" />
-                    <span>
-                      {isPraz ? "Book a Tender Readiness Call" : "Book Your BOQ Review"}
-                    </span>
-                  </a>
+                <Button
+                  type="button"
+                  variant="primary"
+                  size="lg"
+                  fullWidth
+                  onClick={() => setBookingOpen(true)}
+                >
+                  <Calendar className="h-4 w-4" aria-hidden="true" />
+                  <span>
+                    {isPraz ? "Book a Tender Readiness Call" : "Book Your BOQ Review"}
+                  </span>
                 </Button>
               )}
 
@@ -184,6 +178,14 @@ export function ThankYouPage() {
           </div>
         </Container>
       </section>
+
+      <BookingDialog
+        open={bookingOpen}
+        onOpenChange={setBookingOpen}
+        mode={isPraz ? "tender-call" : "boq-review"}
+        contextSummary={`Thank-you page (${magnet})${leadId ? ` · Ref ${leadId}` : ""}`}
+        source={`thank-you-${magnet}`}
+      />
     </>
   );
 }

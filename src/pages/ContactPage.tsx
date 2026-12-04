@@ -1,14 +1,18 @@
-import { useEffect } from "react";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Calendar, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { SITE_CONFIG } from "../content/site";
 import { EVENTS } from "../lib/analytics/events";
 import { track } from "../lib/analytics/track";
 import { Container } from "../components/layout/Container";
 import { LeadForm } from "../components/funnel/LeadForm";
 import { WhatsAppCTA } from "../components/funnel/WhatsAppCTA";
+import { BookingDialog } from "../components/funnel/BookingDialog";
+import { Button } from "../components/ui/Button";
 import { BreadcrumbJsonLd, PageMeta } from "../components/seo/JsonLd";
 
 export function ContactPage() {
+  const [bookingOpen, setBookingOpen] = useState(false);
+
   useEffect(() => {
     track(EVENTS.CONTACT_PAGE_VIEW, {
       source: "contact-page",
@@ -111,7 +115,17 @@ export function ContactPage() {
                   </li>
                 </ul>
 
-                <div className="pt-2">
+                <div className="space-y-3 pt-2">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="md"
+                    fullWidth
+                    onClick={() => setBookingOpen(true)}
+                  >
+                    <Calendar className="h-4 w-4" aria-hidden="true" />
+                    <span>Schedule a 15-Min BOQ Call</span>
+                  </Button>
                   <WhatsAppCTA
                     context="Masvingo project inquiry from Contact page"
                     pagePath="/contact"
@@ -135,6 +149,14 @@ export function ContactPage() {
           </div>
         </Container>
       </section>
+
+      <BookingDialog
+        open={bookingOpen}
+        onOpenChange={setBookingOpen}
+        mode="boq-review"
+        contextSummary="Scheduled from Contact page"
+        source="contact-page"
+      />
     </>
   );
 }

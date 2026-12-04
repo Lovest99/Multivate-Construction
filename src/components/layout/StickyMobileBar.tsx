@@ -44,7 +44,7 @@ export function StickyMobileBar() {
               pagePath: location.pathname,
             })
           }
-          className="flex min-h-[52px] items-center justify-center gap-1.5 px-2 text-[var(--fs-micro)] font-semibold text-[var(--color-ink)] whitespace-nowrap active:bg-[var(--color-paper)]"
+          className="flex min-h-[46px] items-center justify-center gap-1.5 px-2 text-[var(--fs-micro)] font-semibold text-[var(--color-ink)] whitespace-nowrap active:bg-[var(--color-paper)]"
         >
           <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Call</span>
@@ -61,7 +61,7 @@ export function StickyMobileBar() {
               pagePath: location.pathname,
             })
           }
-          className="flex min-h-[52px] items-center justify-center gap-1.5 bg-[var(--color-whatsapp)] px-2 text-[var(--fs-micro)] font-semibold text-[var(--color-ink)] whitespace-nowrap active:bg-[var(--color-whatsapp-hover)]"
+          className="flex min-h-[46px] items-center justify-center gap-1.5 bg-[var(--color-whatsapp)] px-2 text-[var(--fs-micro)] font-semibold text-[var(--color-ink)] whitespace-nowrap active:bg-[var(--color-whatsapp-hover)]"
         >
           <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>WhatsApp</span>
@@ -70,7 +70,7 @@ export function StickyMobileBar() {
         <button
           type="button"
           onClick={handleCostRangeClick}
-          className="flex min-h-[52px] items-center justify-center gap-1.5 bg-[var(--color-brand)] px-2 text-[var(--fs-micro)] font-semibold text-white whitespace-nowrap cursor-pointer active:bg-[var(--color-brand-hover)]"
+          className="flex min-h-[46px] items-center justify-center gap-1.5 bg-[var(--color-brand)] px-2 text-[var(--fs-micro)] font-semibold text-white whitespace-nowrap cursor-pointer active:bg-[var(--color-brand-hover)]"
         >
           <Calculator className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Cost Range</span>

@@ -1,5 +1,6 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
+import { motion, useReducedMotion } from "motion/react";
 import { Header } from "./components/layout/Header";
 import { Footer } from "./components/layout/Footer";
 import { StickyMobileBar } from "./components/layout/StickyMobileBar";
@@ -7,19 +8,48 @@ import { Container } from "./components/layout/Container";
 import { Button } from "./components/ui/Button";
 import { LocalBusinessJsonLd } from "./components/seo/JsonLd";
 import { captureUtmFromLocation } from "./lib/analytics/track";
+// HomePage stays eager for zero-latency LCP; secondary routes are code-split
 import { HomePage } from "./pages/HomePage";
-import { ServicesIndexPage } from "./pages/ServicesIndexPage";
-import { ServiceDetailPage } from "./pages/ServiceDetailPage";
-import { ProjectsIndexPage } from "./pages/ProjectsIndexPage";
-import { ProjectDetailPage } from "./pages/ProjectDetailPage";
-import { CostEstimatorPage } from "./pages/CostEstimatorPage";
-import { ResourcesPage } from "./pages/ResourcesPage";
-import { MagnetLandingPage } from "./pages/MagnetLandingPage";
-import { CredentialsPage } from "./pages/CredentialsPage";
-import { AboutPage } from "./pages/AboutPage";
-import { ContactPage } from "./pages/ContactPage";
-import { ThankYouPage } from "./pages/ThankYouPage";
-import { PrivacyPage, TermsPage } from "./pages/LegalPage";
+
+const ServicesIndexPage = lazy(() =>
+  import("./pages/ServicesIndexPage").then((m) => ({ default: m.ServicesIndexPage }))
+);
+const ServiceDetailPage = lazy(() =>
+  import("./pages/ServiceDetailPage").then((m) => ({ default: m.ServiceDetailPage }))
+);
+const ProjectsIndexPage = lazy(() =>
+  import("./pages/ProjectsIndexPage").then((m) => ({ default: m.ProjectsIndexPage }))
+);
+const ProjectDetailPage = lazy(() =>
+  import("./pages/ProjectDetailPage").then((m) => ({ default: m.ProjectDetailPage }))
+);
+const CostEstimatorPage = lazy(() =>
+  import("./pages/CostEstimatorPage").then((m) => ({ default: m.CostEstimatorPage }))
+);
+const ResourcesPage = lazy(() =>
+  import("./pages/ResourcesPage").then((m) => ({ default: m.ResourcesPage }))
+);
+const MagnetLandingPage = lazy(() =>
+  import("./pages/MagnetLandingPage").then((m) => ({ default: m.MagnetLandingPage }))
+);
+const CredentialsPage = lazy(() =>
+  import("./pages/CredentialsPage").then((m) => ({ default: m.CredentialsPage }))
+);
+const AboutPage = lazy(() =>
+  import("./pages/AboutPage").then((m) => ({ default: m.AboutPage }))
+);
+const ContactPage = lazy(() =>
+  import("./pages/ContactPage").then((m) => ({ default: m.ContactPage }))
+);
+const ThankYouPage = lazy(() =>
+  import("./pages/ThankYouPage").then((m) => ({ default: m.ThankYouPage }))
+);
+const PrivacyPage = lazy(() =>
+  import("./pages/LegalPage").then((m) => ({ default: m.PrivacyPage }))
+);
+const TermsPage = lazy(() =>
+  import("./pages/LegalPage").then((m) => ({ default: m.TermsPage }))
+);
 
 function ScrollAndUtmManager() {
   const { pathname, search } = useLocation();
@@ -28,6 +58,20 @@ function ScrollAndUtmManager() {
     captureUtmFromLocation();
   }, [pathname, search]);
   return null;
+}
+
+function RouteFallback() {
+  return (
+    <section aria-busy="true" aria-label="Loading page" className="py-12 sm:py-16">
+      <Container>
+        <div className="space-y-4 max-w-2xl">
+          <div className="h-3 w-32 rounded-[2px] bg-[var(--color-border)]" />
+          <div className="h-10 w-3/4 rounded-[2px] bg-[var(--color-border)]" />
+          <div className="h-4 w-full rounded-[2px] bg-[var(--color-paper-deep)]" />
+        </div>
+      </Container>
+    </section>
+  );
 }
 
 function NotFoundPage() {
@@ -59,6 +103,7 @@ function NotFoundPage() {
 
 function AppShell() {
   const location = useLocation();
+  const shouldReduceMotion = useReducedMotion();
   const isStandaloneEstimator = location.pathname.startsWith("/cost-estimator");
 
   return (
@@ -73,30 +118,39 @@ function AppShell() {
       <Header minimal={isStandaloneEstimator} />
 
       <main id="main-content" className="flex-1">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/services" element={<ServicesIndexPage />} />
-          <Route path="/services/:slug" element={<ServiceDetailPage />} />
-          <Route path="/projects" element={<ProjectsIndexPage />} />
-          <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-          <Route path="/cost-estimator" element={<CostEstimatorPage />} />
-          <Route path="/resources" element={<ResourcesPage />} />
-          <Route
-            path="/resources/boq-teardown"
-            element={<MagnetLandingPage magnetId="boq-teardown" />}
-          />
-          <Route
-            path="/resources/praz-tender-checklist"
-            element={<MagnetLandingPage magnetId="praz-checklist" />}
-          />
-          <Route path="/credentials" element={<CredentialsPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/thank-you/:magnet" element={<ThankYouPage />} />
-          <Route path="/privacy" element={<PrivacyPage />} />
-          <Route path="/terms" element={<TermsPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+        <Suspense fallback={<RouteFallback />}>
+          <motion.div
+            key={location.pathname}
+            initial={shouldReduceMotion ? false : { opacity: 0.01 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.14, ease: [0.2, 0.8, 0.2, 1] }}
+          >
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/services" element={<ServicesIndexPage />} />
+              <Route path="/services/:slug" element={<ServiceDetailPage />} />
+              <Route path="/projects" element={<ProjectsIndexPage />} />
+              <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+              <Route path="/cost-estimator" element={<CostEstimatorPage />} />
+              <Route path="/resources" element={<ResourcesPage />} />
+              <Route
+                path="/resources/boq-teardown"
+                element={<MagnetLandingPage magnetId="boq-teardown" />}
+              />
+              <Route
+                path="/resources/praz-tender-checklist"
+                element={<MagnetLandingPage magnetId="praz-checklist" />}
+              />
+              <Route path="/credentials" element={<CredentialsPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/thank-you/:magnet" element={<ThankYouPage />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="/terms" element={<TermsPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </motion.div>
+        </Suspense>
       </main>
 
       {!isStandaloneEstimator && <Footer />}

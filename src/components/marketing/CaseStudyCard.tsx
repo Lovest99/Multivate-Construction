@@ -13,7 +13,14 @@ export function CaseStudyCard({ project }: CaseStudyCardProps) {
       to={project.href}
       className="group flex flex-col overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] transition-shadow duration-[var(--dur-base)] ease-[var(--ease)] hover:shadow-[var(--shadow-md)] hover:border-[var(--color-ink)]/40"
     >
-      <ProjectImage src={project.image} alt={project.imageAlt} aspectClass="aspect-[4/3]" />
+      <div className="overflow-hidden">
+        <ProjectImage
+          src={project.image}
+          alt={project.imageAlt}
+          aspectClass="aspect-[4/3]"
+          className="transition-transform duration-[var(--dur-base)] ease-[var(--ease)] group-hover:scale-[1.02]"
+        />
+      </div>
       <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div className="space-y-2.5">
           {/* Clean unboxed metadata with typographic separators */}

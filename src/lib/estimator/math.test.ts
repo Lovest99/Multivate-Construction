@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateRange } from "./math";
+import { calculateRange, calculateTradeBreakdown } from "./math";
 import { ESTIMATOR_CONFIG } from "../../content/estimator-config";
 import type { FinishTier, ProjectTypeSlug } from "../../types/estimator";
 
@@ -33,6 +33,18 @@ describe("calculateRange", () => {
           expect(result.validUntilIso).toBe("2027-03-03T00:00:00.000Z");
           expect(result.assumptions.length).toBeGreaterThan(0);
         }
+      }
+    }
+  });
+
+  it("produces trade breakdown allocations summing to 100% for every project type", () => {
+    for (const type of projectTypes) {
+      const trades = calculateTradeBreakdown({ type, minUsd: 100000, maxUsd: 140000 });
+      const totalShare = trades.reduce((acc, t) => acc + t.sharePct, 0);
+      expect(totalShare).toBe(100);
+      for (const t of trades) {
+        expect(t.minUsd).toBeGreaterThan(0);
+        expect(t.maxUsd).toBeGreaterThanOrEqual(t.minUsd);
       }
     }
   });

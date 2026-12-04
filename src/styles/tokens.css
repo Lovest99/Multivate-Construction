@@ -6,8 +6,10 @@
   --color-brand: #C4441E;            /* burnt orange — CTAs, accents */
   --color-brand-hover: #A33614;
   --color-accent: #1F3D2E;           /* deep green — trust, secondary */
-  --color-muted: #6B6660;            /* secondary text */
-  --color-border: #E4DED4;
+  --color-muted: #5A554F;            /* high-contrast secondary text (>6.3:1 on paper) */
+  --color-border: #E2DCD2;
+  --color-border-strong: #C9C1B4;
+  --color-paper-deep: #EFEAE0;
   --color-success: #1F7A4D;
   --color-warning: #B45309;
   --color-error: #B42318;

@@ -123,13 +123,33 @@ export function ProjectsIndexPage() {
             </div>
           </div>
 
+          {/* Live filter status & quick reset */}
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-[var(--fs-micro)] text-[var(--color-muted)]">
+            <p aria-live="polite" className="font-mono-num">
+              Showing <strong className="text-[var(--color-ink)]">{filtered.length}</strong> of{" "}
+              {CASE_STUDIES.length} verified case studies
+              {activeType ? ` · ${activeType}` : ""}
+              {activeLocation ? ` · ${activeLocation}` : ""}
+            </p>
+            {(activeType || activeLocation) && (
+              <button
+                type="button"
+                onClick={() => setSearchParams({}, { replace: true })}
+                className="font-semibold text-[var(--color-brand)] underline underline-offset-4 hover:text-[var(--color-brand-hover)] cursor-pointer"
+              >
+                Clear filters
+              </button>
+            )}
+          </div>
+
           {filtered.length === 0 ? (
-            <div className="mt-10 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-8 text-center space-y-4">
+            <div className="mt-6 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-8 text-center space-y-4">
               <p className="text-[var(--fs-body)] font-semibold text-[var(--color-ink)]">
                 No published case studies match both filters yet.
               </p>
               <p className="text-[var(--fs-small)] text-[var(--color-muted)]">
-                Clear the city or project type filter to inspect all 6 documented Zimbabwean builds.
+                Clear the city or project type filter to inspect all {CASE_STUDIES.length} documented
+                Zimbabwean builds.
               </p>
               <Button
                 type="button"
@@ -140,7 +160,7 @@ export function ProjectsIndexPage() {
               </Button>
             </div>
           ) : (
-            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {filtered.map((project) => (
                 <CaseStudyCard key={project.slug} project={project} />
               ))}

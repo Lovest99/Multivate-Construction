@@ -80,9 +80,14 @@ export const useEstimatorStore = create<EstimatorState>()(
       presetType: (type) => {
         const current = get();
         if (current.step === "result") return;
-        if (!current.answers.type) {
+        if (current.answers.type !== type) {
           set({
-            answers: { ...current.answers, type },
+            answers: { type },
+            step: "size",
+            furthestStep: Math.max(current.furthestStep, 1),
+          });
+        } else if (current.step === "type") {
+          set({
             step: "size",
             furthestStep: Math.max(current.furthestStep, 1),
           });

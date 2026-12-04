@@ -77,3 +77,59 @@ export function formatUsd(amount: number): string {
 export function formatUsdRange(min: number, max: number): string {
   return `${formatUsd(min)} – ${formatUsd(max)}`;
 }
+
+export interface TradeAllocation {
+  code: string;
+  label: string;
+  sharePct: number;
+  minUsd: number;
+  maxUsd: number;
+}
+
+const TRADE_WEIGHTS: Record<
+  ProjectTypeSlug,
+  Array<{ code: string; label: string; sharePct: number }>
+> = {
+  residential: [
+    { code: "01", label: "Prelims & Council Sign-Offs", sharePct: 6 },
+    { code: "02", label: "Substructure & Concrete Slab", sharePct: 19 },
+    { code: "03", label: "Superstructure Brickwork", sharePct: 24 },
+    { code: "04", label: "Roof Trusses & Chromadek", sharePct: 15 },
+    { code: "05", label: "Plumbing, Electrical & Solar Prep", sharePct: 13 },
+    { code: "06", label: "Plaster, Ceilings & Finishes", sharePct: 23 },
+  ],
+  commercial: [
+    { code: "01", label: "Prelims, HSE & PRAZ Bonds", sharePct: 8 },
+    { code: "02", label: "Pad Foundations & Industrial Slab", sharePct: 22 },
+    { code: "03", label: "RC Frame / Steel Portal Structure", sharePct: 28 },
+    { code: "04", label: "Glazing, Shopfronts & Roofing", sharePct: 16 },
+    { code: "05", label: "3-Phase Electrical, Fire & HVAC", sharePct: 14 },
+    { code: "06", label: "Fit-Out, Paving & Apron Works", sharePct: 12 },
+  ],
+  renovations: [
+    { code: "01", label: "Survey, Propping & Demolition", sharePct: 12 },
+    { code: "02", label: "Structural Steel & Lintels", sharePct: 22 },
+    { code: "03", label: "Masonry, Plaster & Ceilings", sharePct: 18 },
+    { code: "04", label: "Plumbing & Rewire Upgrade", sharePct: 16 },
+    { code: "05", label: "Kitchen, Tiling & Aluminum Doors", sharePct: 32 },
+  ],
+  "civil-works": [
+    { code: "01", label: "Setting Out & Bulk Earthworks", sharePct: 18 },
+    { code: "02", label: "G5/G4 Base Layers & Compaction", sharePct: 26 },
+    { code: "03", label: "Surfacing / Heavy Interlock Paving", sharePct: 24 },
+    { code: "04", label: "Kerbs, Box Culverts & Stone Drains", sharePct: 24 },
+    { code: "05", label: "Lab Cube/DCP Testing & Handover", sharePct: 8 },
+  ],
+};
+
+export function calculateTradeBreakdown(result: Pick<EstimatorResult, "type" | "minUsd" | "maxUsd">): TradeAllocation[] {
+  const weights = TRADE_WEIGHTS[result.type] ?? TRADE_WEIGHTS.residential;
+  return weights.map((w) => ({
+    code: w.code,
+    label: w.label,
+    sharePct: w.sharePct,
+    minUsd: Math.round((result.minUsd * w.sharePct) / 100 / 100) * 100,
+    maxUsd: Math.round((result.maxUsd * w.sharePct) / 100 / 100) * 100,
+  }));
+}
+

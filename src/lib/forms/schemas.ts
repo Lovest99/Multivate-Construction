@@ -130,6 +130,10 @@ export const FORM_FIELD_REGISTRY: Record<string, { fields: LeadField[]; requireP
     fields: ["email", "whatsapp"],
     requirePhone: true,
   },
+  booking: {
+    fields: ["name", "email", "whatsapp", "message"],
+    requirePhone: true,
+  },
 };
 
 export const MAGNET_FIELD_REGISTRY: Record<MagnetId, { fields: LeadField[]; requirePhone: boolean }> = {
