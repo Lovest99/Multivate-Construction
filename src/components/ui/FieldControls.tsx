@@ -230,7 +230,7 @@ export function ConsentCheckbox({
           onCheckedChange={(v) => onCheckedChange(v === true)}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
-          className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-ink)]/50 bg-[var(--color-surface)] data-[state=checked]:border-[var(--color-brand)] data-[state=checked]:bg-[var(--color-brand)] text-white cursor-pointer"
+          className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] border border-[var(--color-ink)]/50 bg-[var(--color-surface)] data-[state=checked]:border-[var(--color-brand)] data-[state=checked]:bg-[var(--color-brand)] text-white cursor-pointer transition-colors"
         >
           <CheckboxPrimitive.Indicator>
             <Check className="h-3.5 w-3.5 stroke-[2.5]" aria-hidden="true" />

@@ -66,7 +66,7 @@ export function HomePage() {
               </div>
 
               {/* 3 Trust Points — Strictly Baseline-Aligned Hero Monospace Metrics */}
-              <dl className="grid grid-cols-3 divide-x divide-[var(--color-border-strong)]/70 border-y border-[var(--color-border-strong)]/70 bg-[var(--color-surface)]/80 py-4 sm:py-5">
+              <dl className="grid grid-cols-3 divide-x divide-[var(--color-border)] rounded-[var(--radius-md)] border border-[var(--color-border-strong)]/70 bg-[var(--color-surface)]/90 px-4 sm:px-5 py-4 sm:py-5 shadow-[var(--shadow-sm)]">
                 <div className="pr-3 sm:pr-5">
                   <dt className="text-[var(--fs-micro)] text-[var(--color-muted)]">
                     PRAZ 0418/27
@@ -214,7 +214,7 @@ export function HomePage() {
 
           {/* Lead Marquee Architectural Spread */}
           <Reveal delay={0.04}>
-            <article className="group mt-8 grid grid-cols-1 overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-ink)] lg:grid-cols-12 shadow-[var(--shadow-md)]">
+            <article className="group mt-8 grid grid-cols-1 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border-strong)] bg-[var(--color-ink)] lg:grid-cols-12 shadow-[var(--shadow-md)]">
               <Link
                 to={leadProject.href}
                 className="relative block overflow-hidden lg:col-span-7"
@@ -226,7 +226,7 @@ export function HomePage() {
                   aspectClass="aspect-[16/10] lg:h-full lg:min-h-[380px]"
                   className="transition-transform duration-[var(--dur-base)] ease-[var(--ease)] group-hover:scale-[1.03]"
                 />
-                <span className="pointer-events-none absolute top-4 left-4 bg-[var(--color-ink)]/90 px-3 py-1 font-mono-num text-[11px] font-semibold tracking-[0.06em] uppercase text-[#F7F4EE]">
+                <span className="pointer-events-none absolute top-4 left-4 rounded-[var(--radius-sm)] bg-[var(--color-ink)]/90 px-3 py-1.5 font-mono-num text-[11px] font-semibold tracking-[0.06em] uppercase text-[#F7F4EE]">
                   01 · Featured Masvingo Build
                 </span>
               </Link>

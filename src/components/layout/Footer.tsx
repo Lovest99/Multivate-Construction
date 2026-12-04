@@ -13,7 +13,7 @@ export function Footer() {
           <div className="md:col-span-4 space-y-5">
             <Link
               to="/"
-              className="inline-flex items-center rounded-[var(--radius-sm)] bg-white px-3.5 py-2"
+              className="inline-flex items-center rounded-[var(--radius-md)] bg-white px-4 py-2.5 shadow-[var(--shadow-sm)]"
               aria-label="Multivate Construction — Home"
             >
               <img
@@ -121,18 +121,30 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/12 pt-6 text-[var(--fs-micro)] text-[#B8B2A8] sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {SITE_CONFIG.legalName}. All rights reserved.</p>
-          <div className="flex items-center gap-5">
-            <Link to="/privacy" className="hover:text-white hover:underline underline-offset-4">
+        <div className="mt-12 flex flex-col gap-4 border-t border-white/12 pt-6 text-[var(--fs-micro)] text-[#B8B2A8] md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+            <p>© {new Date().getFullYear()} {SITE_CONFIG.legalName}. All rights reserved.</p>
+            <span className="hidden sm:inline text-white/25" aria-hidden="true">·</span>
+            <p className="inline-flex items-center gap-1.5 text-[#D5CFC6]">
+              <span>Made with</span>
+              <span role="img" aria-label="love" className="text-[13px] leading-none">
+                ❤️
+              </span>
+              <span>
+                by <span className="font-semibold text-white">Bright Cheteni</span>
+              </span>
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-5">
+            <Link to="/privacy" className="hover:text-white hover:underline underline-offset-4 transition-colors">
               Privacy Policy
             </Link>
-            <Link to="/terms" className="hover:text-white hover:underline underline-offset-4">
+            <Link to="/terms" className="hover:text-white hover:underline underline-offset-4 transition-colors">
               Terms of Use
             </Link>
             <a
               href="/sitemap.xml"
-              className="hover:text-white hover:underline underline-offset-4"
+              className="hover:text-white hover:underline underline-offset-4 transition-colors"
             >
               Sitemap
             </a>

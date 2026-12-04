@@ -147,7 +147,7 @@ export function ProcessSteps() {
                 aria-controls={`milestone-panel-${stage.id}`}
                 id={`milestone-tab-${stage.id}`}
                 onClick={() => setActiveId(stage.id)}
-                className={`group flex flex-col justify-between rounded-[var(--radius-sm)] border p-3.5 sm:p-4 text-left transition-colors cursor-pointer min-h-[86px] ${
+                className={`group flex flex-col justify-between rounded-[var(--radius-md)] border p-3.5 sm:p-4 text-left transition-colors cursor-pointer min-h-[86px] ${
                   isSelected
                     ? "border-[#F06A42] bg-[#1A1917] text-white"
                     : "border-white/15 bg-white/[0.02] text-[#B8B2A8] hover:border-white/35 hover:text-white"
@@ -185,7 +185,7 @@ export function ProcessSteps() {
               animate={{ opacity: 1, y: 0 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
               transition={{ duration: 0.18, ease: [0.2, 0.8, 0.2, 1] }}
-              className="rounded-[var(--radius-md)] border border-white/15 bg-[#161513] p-6 sm:p-8"
+              className="rounded-[var(--radius-lg)] border border-white/15 bg-[#161513] p-6 sm:p-8"
             >
               {/* Top Cumulative Progress Rail */}
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/12 pb-5">
@@ -213,9 +213,9 @@ export function ProcessSteps() {
                 </div>
               </div>
 
-              <div className="mt-4 h-1.5 w-full overflow-hidden rounded-[2px] bg-white/10">
+              <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                 <div
-                  className="h-full bg-[#C4441E] transition-[width] duration-[var(--dur-base)] ease-[var(--ease)]"
+                  className="h-full rounded-full bg-[#C4441E] transition-[width] duration-[var(--dur-base)] ease-[var(--ease)]"
                   style={{ width: `${activeStage.cumulativePct}%` }}
                 />
               </div>
@@ -241,7 +241,7 @@ export function ProcessSteps() {
                 </div>
 
                 <div className="lg:col-span-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
-                  <div className="rounded-[var(--radius-sm)] border border-white/12 bg-white/[0.03] p-4 space-y-1.5">
+                  <div className="rounded-[var(--radius-md)] border border-white/12 bg-white/[0.03] p-4 space-y-1.5">
                     <h4 className="flex items-center gap-2 text-[var(--fs-micro)] font-mono-num font-semibold text-[#F06A42]">
                       <Shield className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>Mandatory Payment Release Gate</span>
@@ -251,7 +251,7 @@ export function ProcessSteps() {
                     </p>
                   </div>
 
-                  <div className="rounded-[var(--radius-sm)] border border-white/12 bg-white/[0.03] p-4 space-y-1.5">
+                  <div className="rounded-[var(--radius-md)] border border-white/12 bg-white/[0.03] p-4 space-y-1.5">
                     <h4 className="flex items-center gap-2 text-[var(--fs-micro)] font-mono-num font-semibold text-[#4ADE80]">
                       <Camera className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>Friday Diaspora WhatsApp Verification Pack</span>

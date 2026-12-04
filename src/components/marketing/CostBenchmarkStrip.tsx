@@ -71,7 +71,7 @@ export function CostBenchmarkStrip() {
     >
       <Container>
         <Reveal>
-          <div className="rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] p-6 sm:p-8 lg:p-10 shadow-[var(--shadow-sm)]">
+          <div className="rounded-[var(--radius-lg)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] p-6 sm:p-8 lg:p-10 shadow-[var(--shadow-sm)]">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
               {/* Left: Interactive Controls */}
               <div className="lg:col-span-7 space-y-6">
@@ -113,7 +113,7 @@ export function CostBenchmarkStrip() {
                     step={10}
                     value={areaSqm}
                     onChange={(e) => setAreaSqm(Number(e.target.value))}
-                    className="w-full h-2 rounded-[2px] bg-[var(--color-paper-deep)] accent-[var(--color-brand)] cursor-pointer"
+                    className="w-full h-2 rounded-full bg-[var(--color-paper-deep)] accent-[var(--color-brand)] cursor-pointer"
                   />
                   <div className="flex justify-between font-mono-num text-[11px] text-[var(--color-muted)]">
                     <span>90 m² (2-Bed)</span>

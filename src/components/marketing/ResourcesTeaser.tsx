@@ -97,7 +97,7 @@ export function ResourcesTeaser({ source = "homepage" }: { source?: string }) {
       >
         <DialogPrimitive.Portal>
           <DialogPrimitive.Overlay className="mv-overlay-anim fixed inset-0 z-50 bg-black/50" />
-          <DialogPrimitive.Content className="mv-dialog-anim fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[calc(100%-1.5rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-paper)] p-5 sm:p-6 shadow-[var(--shadow-lg)]">
+          <DialogPrimitive.Content className="mv-dialog-anim fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[calc(100%-1.5rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[var(--radius-lg)] border border-[var(--color-border-strong)] bg-[var(--color-paper)] p-5 sm:p-6 shadow-[var(--shadow-lg)]">
             <div className="mb-4 flex items-center justify-between gap-4 border-b border-[var(--color-border)] pb-3">
               <DialogPrimitive.Title className="text-[var(--fs-small)] font-semibold text-[var(--color-ink)]">
                 {activeMagnet?.kicker}

@@ -413,7 +413,7 @@ export function Estimator({
   return (
     <div
       id="estimator"
-      className={`overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] ${
+      className={`overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] ${
         variant === "standalone" ? "shadow-[var(--shadow-md)]" : "shadow-[var(--shadow-md)]"
       }`}
     >
@@ -496,7 +496,7 @@ export function Estimator({
                     }`}
                   >
                     <div
-                      className={`h-1.5 w-full rounded-[2px] transition-colors duration-[var(--dur-base)] ${
+                      className={`h-1.5 w-full rounded-full transition-colors duration-[var(--dur-base)] ${
                         isCurrent
                           ? "bg-[var(--color-brand)]"
                           : isCompleted
@@ -978,7 +978,7 @@ export function Estimator({
                 <div
                   role="group"
                   aria-label="Compare finish specifications"
-                  className="inline-flex rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-paper)] p-0.5"
+                  className="inline-flex rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-paper)] p-1"
                 >
                   {(["basic", "standard", "premium"] as const).map((tier) => {
                     const active = displayedResult.finish === tier;
@@ -988,7 +988,7 @@ export function Estimator({
                         type="button"
                         aria-pressed={active}
                         onClick={() => setActiveResultFinish(tier)}
-                        className={`min-h-[34px] rounded-[3px] px-3 text-[var(--fs-micro)] font-semibold capitalize cursor-pointer transition-colors ${
+                        className={`min-h-[34px] rounded-[6px] px-3 text-[var(--fs-micro)] font-semibold capitalize cursor-pointer transition-colors ${
                           active
                             ? "bg-[var(--color-ink)] text-white"
                             : "text-[var(--color-muted)] hover:text-[var(--color-ink)]"
@@ -1072,9 +1072,9 @@ export function Estimator({
                           {trade.sharePct}% · {formatUsdRange(trade.minUsd, trade.maxUsd)}
                         </span>
                       </div>
-                      <div className="h-1.5 w-full bg-[var(--color-paper)] overflow-hidden rounded-[2px]">
+                      <div className="h-1.5 w-full bg-[var(--color-paper)] overflow-hidden rounded-full">
                         <div
-                          className="h-full bg-[var(--color-accent)] transition-[width] duration-[var(--dur-base)] ease-[var(--ease)]"
+                          className="h-full rounded-full bg-[var(--color-accent)] transition-[width] duration-[var(--dur-base)] ease-[var(--ease)]"
                           style={{ width: `${trade.sharePct}%` }}
                         />
                       </div>
