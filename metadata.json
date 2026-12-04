@@ -1,0 +1,6 @@
+{
+  "name": "Multivate Construction — Masvingo",
+  "description": "PRAZ-registered residential, commercial, renovation, and civil works construction in Masvingo, Zimbabwe. Get transparent cost ranges in 60 seconds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
